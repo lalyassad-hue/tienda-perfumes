@@ -31,7 +31,7 @@
 
   const ordenados = PRODUCTOS.slice().sort((a, b) =>
     a.marca.localeCompare(b.marca, "es", { sensitivity: "base" }) || a.nombre.localeCompare(b.nombre, "es"));
-  ordenados.forEach((p) => (p._busca = sinAcentos(p.nombre + " " + p.marca + " " + p.para)));
+  ordenados.forEach((p) => (p._busca = sinAcentos([p.nombre, p.marca, p.para, p.familia, p.notas].join(" "))));
   const buscar = (id) => (id === "kit" ? KIT : PRODUCTOS.find((p) => p.id === id));
 
   // Total con paquetes: los perfumes (no el kit) se agrupan en el paquete más grande posible.
@@ -91,7 +91,12 @@
       const t = el("div", { className: "texto" });
       const n = el("span", { className: "nombre", textContent: p.nombre });
       n.append(...etiquetas(p));
-      t.append(n, el("span", { className: "detalle-fila", textContent: p.para + " · " + (TIENDA.tamano ? TIENDA.tamano + " · " : "") + pesos(precioDe(p)) }));
+      if (p.notas) {
+        const nt = el("span", { className: "notas" });
+        nt.append(el("strong", { textContent: (p.familia ? p.familia + ". " : "") }), document.createTextNode("Notas: " + p.notas + "."));
+        t.append(n, nt);
+      } else t.append(n);
+      t.append(el("span", { className: "detalle-fila", textContent: p.para + " · " + (TIENDA.tamano ? TIENDA.tamano + " · " : "") + pesos(precioDe(p)) }));
       const b = el("button", { type: "button", className: "agregar" });
       const cant = pedido[p.id] || 0;
       b.textContent = cant ? "✓ " + cant : "Agregar";

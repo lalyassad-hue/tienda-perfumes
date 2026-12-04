@@ -77,6 +77,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--oro); outli
 }
 .fila .texto { flex: 1; }
 .fila .nombre { font-size: 1.15rem; font-weight: bold; display: block; }
+.fila .notas { display: block; font-size: .95rem; color: #4a3a40; margin: .15rem 0; }
+.fila .notas strong { color: var(--acento); font-weight: normal; font-style: italic; }
 .fila .detalle-fila { font-size: .9rem; color: #6a5a60; }
 .etiqueta { display: inline-block; font-size: .75rem; padding: .05rem .5rem; border-radius: 999px; margin-left: .3rem; vertical-align: middle; font-family: Arial, sans-serif; }
 .etiqueta.Top { background: #fbeccd; color: #7a5410; }
