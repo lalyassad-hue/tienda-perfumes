@@ -28,6 +28,11 @@
     <p id="conteo" class="conteo" aria-live="polite"></p>
   </section>
 
+  <section class="como-comprar" aria-labelledby="titulo-avisos">
+    <h2 id="titulo-avisos">Antes de comprar</h2>
+    <ul id="avisos"></ul>
+  </section>
+
   <main id="lista" class="lista"></main>
 
   <aside id="pedido" class="pedido" hidden>
@@ -37,6 +42,7 @@
     </button>
     <div id="detalle" class="detalle" hidden>
       <ul id="pedido-lista"></ul>
+      <ul id="avisos-pedido" class="avisos-pedido"></ul>
       <label for="nombre-cliente">Tu nombre</label>
       <input id="nombre-cliente" type="text" autocomplete="name">
       <button type="button" id="enviar" class="boton-whatsapp">Enviar pedido por WhatsApp</button>

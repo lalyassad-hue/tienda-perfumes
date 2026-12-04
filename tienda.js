@@ -13,6 +13,10 @@
   $("precio-general").textContent = pesos(TIENDA.precio);
   $("anio").textContent = new Date().getFullYear();
 
+  ["avisos", "avisos-pedido"].forEach((id) =>
+    (TIENDA.avisos || []).forEach((t) => $(id).append(el("li", { textContent: t }))));
+  if (!(TIENDA.avisos || []).length) document.querySelector(".como-comprar").hidden = true;
+
   const ordenados = PRODUCTOS.slice().sort((a, b) =>
     a.marca.localeCompare(b.marca, "es", { sensitivity: "base" }) || a.nombre.localeCompare(b.nombre, "es"));
   ordenados.forEach((p) => (p._busca = sinAcentos(p.nombre + " " + p.marca + " " + p.para)));
@@ -120,7 +124,7 @@
     });
     const nombre = $("nombre-cliente").value.trim();
     return "Hola " + TIENDA.nombre + ", quiero hacer este pedido:\n\n" + lineas.join("\n") +
-      "\n\nTotal: " + pesos(total) + " MXN" + (nombre ? "\n\nNombre: " + nombre : "");
+      "\n\nTotal: " + pesos(total) + " MXN (el envío es aparte)" + (nombre ? "\n\nNombre: " + nombre : "");
   }
 
   $("ver-pedido").addEventListener("click", () => {

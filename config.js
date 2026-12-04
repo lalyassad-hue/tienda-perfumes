@@ -9,6 +9,13 @@ const TIENDA = {
   // Ejemplo: "528311234567". Mientras esté vacío, el botón avisa que pronto se podrá pedir.
   whatsapp: "",
 
+  // Avisos para el cliente (se ven arriba de la lista y junto al botón de WhatsApp)
+  avisos: [
+    "Todas las fragancias están sujetas a existencias.",
+    "Si tu fragancia no está disponible y puedes esperar, la apartas con un depósito del 50% y pagas el resto cuando sale tu pedido.",
+    "El costo de envío es aparte.",
+  ],
+
   // Precio de todos los perfumes (en pesos mexicanos)
   precio: 350,
 };

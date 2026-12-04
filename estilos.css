@@ -43,6 +43,16 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--oro); outli
 .filtro.activo { background: var(--acento); color: #fff; }
 .conteo { margin: .2rem auto; font-size: .95rem; color: #6a5a60; }
 
+.como-comprar {
+  max-width: 900px; margin: 1rem auto 0; padding: .9rem 1.1rem;
+  background: #fff; border: 2px solid var(--oro); border-radius: 14px;
+}
+.como-comprar h2 { margin: 0 0 .3rem; font-size: 1.15rem; color: var(--acento); }
+.como-comprar ul, .avisos-pedido { margin: 0; padding-left: 1.2rem; }
+.como-comprar li { margin: .2rem 0; }
+.avisos-pedido { font-size: .9rem; color: #5a4a50; margin-bottom: .8rem; }
+.detalle .avisos-pedido li { display: list-item; border: 0; padding: .1rem 0; }
+@media (max-width: 940px) { .como-comprar { margin-left: 1rem; margin-right: 1rem; } }
 .lista { max-width: 900px; margin: 0 auto; padding: .5rem 1rem 9rem; }
 .marca { margin: 1.4rem 0 .4rem; font-size: 1.05rem; color: var(--acento); border-bottom: 2px solid var(--suave); padding-bottom: .2rem; }
 .fila {
