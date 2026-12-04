@@ -1,10 +1,11 @@
 :root {
-  --fondo: #fbf7f4;
-  --tinta: #2b2024;
-  --acento: #8c3b5e;
-  --suave: #efe3e8;
+  --fondo: #fcf8f6;
+  --tinta: #1f1b1d;
+  --acento: #1f1b1d;
+  --suave: #f6e6e8;
   --verde: #1f8f4e;
-  --oro: #b8862b;
+  --oro: #c9ad86;
+  --rosa: #f3dadd;
 }
 * { box-sizing: border-box; min-width: 0; }
 body {
@@ -18,10 +19,11 @@ body {
 button, input { font: inherit; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
 
-.encabezado { text-align: center; padding: 1.8rem 1rem 1.2rem; background: var(--acento); color: #fff; }
+.encabezado { text-align: center; padding: 1.8rem 1rem 1.3rem; background: linear-gradient(160deg, #f7e4e6, #efd3d8); color: var(--tinta); border-bottom: 1px solid #e6c4ca; }
+.encabezado h1 { letter-spacing: .03em; }
 .encabezado h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.1; }
 .encabezado p { margin: .4rem 0 0; }
-#lema { font-style: italic; font-size: clamp(1.3rem, 4.5vw, 1.7rem); color: #fbeccd; margin-top: .2rem; }
+#lema { font-style: italic; font-size: clamp(1.3rem, 4.5vw, 1.7rem); color: #5c4a52; margin-top: .2rem; }
 .precio-unico { font-size: 1.35rem; }
 
 .buscador {
@@ -40,10 +42,10 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--oro); outli
   flex: none; padding: .45rem 1rem; min-height: 44px; border-radius: 999px;
   border: 2px solid var(--acento); background: #fff; color: var(--acento); cursor: pointer;
 }
-.filtro.activo { background: var(--acento); color: #fff; }
+.filtro.activo { background: var(--acento); color: var(--rosa); }
 .conteo { margin: .2rem auto; font-size: .95rem; color: #6a5a60; }
 
-.promos { font-size: 1.15rem; font-weight: bold; color: #fbeccd; }
+.promos { display: inline-block; font-size: 1.05rem; font-weight: bold; color: var(--rosa); background: var(--tinta); padding: .3rem 1rem; border-radius: 999px; margin-top: .6rem !important; }
 .promos:empty { display: none; }
 .kit {
   max-width: 900px; margin: 1rem auto 0; padding: 1rem 1.1rem;
@@ -78,12 +80,12 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--oro); outli
 .fila .texto { flex: 1; }
 .fila .nombre { font-size: 1.15rem; font-weight: bold; display: block; }
 .fila .notas { display: block; font-size: .95rem; color: #4a3a40; margin: .15rem 0; }
-.fila .notas strong { color: var(--acento); font-weight: normal; font-style: italic; }
+.fila .notas strong { color: #7a5f6a; font-weight: normal; font-style: italic; }
 .fila .detalle-fila { font-size: .9rem; color: #6a5a60; }
 .etiqueta { display: inline-block; font-size: .75rem; padding: .05rem .5rem; border-radius: 999px; margin-left: .3rem; vertical-align: middle; font-family: Arial, sans-serif; }
-.etiqueta.Top { background: #fbeccd; color: #7a5410; }
+.etiqueta.Top { background: #f3e9d8; color: #5e4a28; }
 .etiqueta.Nuevo { background: #dff1e6; color: #17663a; }
-.etiqueta.Otono { background: #f5e1d3; color: #8a4316; }
+.etiqueta.Otono { background: #ece4f3; color: #563d6e; }
 .agregar {
   flex: none; min-height: 48px; padding: .5rem 1rem; border: 0; border-radius: 10px;
   background: var(--acento); color: #fff; cursor: pointer; font-weight: bold;
