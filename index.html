@@ -3,39 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fragancias con Tendencia</title>
-  <meta name="description" content="Perfumes de larga duración a un solo precio. Pide por WhatsApp.">
+  <title>Fragancias con Tendencia A</title>
+  <meta name="description" content="Fragancias inspiradas en los perfumes que te encantan. Todas al mismo precio. Pide por WhatsApp.">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
   <header class="encabezado">
-    <h1 id="nombre-tienda">Fragancias con Tendencia</h1>
+    <h1 id="nombre-tienda">Fragancias con Tendencia A</h1>
     <p id="lema"></p>
-    <p class="precio-unico">Todos a <strong id="precio-general"></strong></p>
+    <p class="precio-unico">Todas a <strong id="precio-general"></strong></p>
   </header>
 
-  <nav class="filtros" aria-label="Filtrar perfumes">
-    <button type="button" class="filtro activo" data-para="Todos">Todos</button>
-    <button type="button" class="filtro" data-para="Dama">Dama</button>
-    <button type="button" class="filtro" data-para="Caballero">Caballero</button>
-    <button type="button" class="filtro" data-para="Unisex">Unisex</button>
-  </nav>
+  <section class="buscador" aria-label="Buscar perfume">
+    <label for="buscar">Busca tu perfume o marca</label>
+    <input id="buscar" type="search" placeholder="Ejemplo: Good Girl, Dior, Sauvage…" autocomplete="off">
+    <div class="filtros" role="group" aria-label="Filtrar">
+      <button type="button" class="filtro activo" data-para="Todos">Todos</button>
+      <button type="button" class="filtro" data-para="Dama">Dama</button>
+      <button type="button" class="filtro" data-para="Caballero">Caballero</button>
+      <button type="button" class="filtro" data-para="Unisex">Unisex</button>
+      <button type="button" class="filtro" data-para="Top">★ Los más pedidos</button>
+      <button type="button" class="filtro" data-para="Nuevo">Nuevos</button>
+    </div>
+    <p id="conteo" class="conteo" aria-live="polite"></p>
+  </section>
 
-  <main>
-    <section id="lista" class="lista" aria-live="polite"></section>
-  </main>
+  <main id="lista" class="lista"></main>
 
   <aside id="pedido" class="pedido" hidden>
-    <h2>Tu pedido</h2>
-    <ul id="pedido-lista"></ul>
-    <p class="total">Total: <strong id="total"></strong></p>
-    <label for="nombre-cliente">Tu nombre</label>
-    <input id="nombre-cliente" type="text" autocomplete="name">
-    <button type="button" id="enviar" class="boton-whatsapp">Enviar pedido por WhatsApp</button>
-    <p id="aviso" class="aviso" hidden></p>
+    <button type="button" id="ver-pedido" class="ver-pedido" aria-expanded="false">
+      <span>Tu pedido: <strong id="piezas"></strong></span>
+      <span>Total <strong id="total"></strong> ▲</span>
+    </button>
+    <div id="detalle" class="detalle" hidden>
+      <ul id="pedido-lista"></ul>
+      <label for="nombre-cliente">Tu nombre</label>
+      <input id="nombre-cliente" type="text" autocomplete="name">
+      <button type="button" id="enviar" class="boton-whatsapp">Enviar pedido por WhatsApp</button>
+      <p id="aviso" class="aviso" hidden></p>
+    </div>
   </aside>
 
   <footer class="pie">
+    <p class="legal">Nuestras fragancias son de inspiración olfativa: tienen tendencia al aroma de perfumes conocidos, pero no son los perfumes originales ni tienen relación con esas marcas. Los nombres de los perfumes y marcas originales son marcas registradas de sus dueños y solo se usan como referencia.</p>
     <p>&copy; <span id="anio"></span> <span id="nombre-pie"></span></p>
   </footer>
 

@@ -4,93 +4,92 @@
   --acento: #8c3b5e;
   --suave: #efe3e8;
   --verde: #1f8f4e;
+  --oro: #b8862b;
 }
-* { box-sizing: border-box; }
+* { box-sizing: border-box; min-width: 0; }
 body {
   margin: 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 20px;
-  line-height: 1.5;
+  font-size: 19px;
+  line-height: 1.45;
   color: var(--tinta);
   background: var(--fondo);
 }
 button, input { font: inherit; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--oro); outline-offset: 2px; }
 
-.encabezado {
-  text-align: center;
-  padding: 2rem 1rem 1.25rem;
-  background: var(--acento);
-  color: #fff;
-}
-.encabezado h1 { margin: 0; font-size: 2.2rem; letter-spacing: .02em; }
+.encabezado { text-align: center; padding: 1.8rem 1rem 1.2rem; background: var(--acento); color: #fff; }
+.encabezado h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.1; }
 .encabezado p { margin: .4rem 0 0; }
-.precio-unico { font-size: 1.3rem; }
+.precio-unico { font-size: 1.35rem; }
 
-.filtros {
-  display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center;
-  padding: 1rem;
+.buscador {
+
+  background: var(--fondo); padding: .8rem 1rem .4rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
 }
+.buscador > * { max-width: 900px; margin-left: auto; margin-right: auto; }
+.buscador label { display: block; font-weight: bold; margin-bottom: .2rem; }
+#buscar {
+  display: block; width: 100%; padding: .7rem .9rem; font-size: 1.1rem;
+  border: 2px solid var(--acento); border-radius: 12px; background: #fff;
+}
+.filtros { display: flex; flex-wrap: wrap; gap: .45rem; padding: .6rem 0 .2rem; }
 .filtro {
-  padding: .6rem 1.2rem; border-radius: 999px;
-  border: 2px solid var(--acento); background: #fff; color: var(--acento);
-  cursor: pointer;
+  flex: none; padding: .45rem 1rem; min-height: 44px; border-radius: 999px;
+  border: 2px solid var(--acento); background: #fff; color: var(--acento); cursor: pointer;
 }
 .filtro.activo { background: var(--acento); color: #fff; }
+.conteo { margin: .2rem auto; font-size: .95rem; color: #6a5a60; }
 
-main { max-width: 1100px; margin: 0 auto; padding: 0 1rem 10rem; }
-.lista {
-  display: grid; gap: 1.25rem;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+.lista { max-width: 900px; margin: 0 auto; padding: .5rem 1rem 9rem; }
+.marca { margin: 1.4rem 0 .4rem; font-size: 1.05rem; color: var(--acento); border-bottom: 2px solid var(--suave); padding-bottom: .2rem; }
+.fila {
+  display: flex; align-items: center; gap: .8rem; justify-content: space-between;
+  background: #fff; border-radius: 12px; padding: .7rem .9rem; margin-bottom: .5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,.06);
 }
-.tarjeta {
-  background: #fff; border-radius: 16px; overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0,0,0,.07);
-  display: flex; flex-direction: column;
-}
-.tarjeta .foto {
-  aspect-ratio: 1; width: 100%; object-fit: cover; background: var(--suave);
-  display: flex; align-items: center; justify-content: center; font-size: 4rem;
-}
-.tarjeta .info { padding: 1rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
-.tarjeta h2 { margin: 0; font-size: 1.25rem; }
-.tarjeta .para { font-size: .9rem; color: var(--acento); font-weight: bold; text-transform: uppercase; }
-.tarjeta .desc { margin: 0; font-size: 1rem; color: #5a4a50; flex: 1; }
-.tarjeta .precio { font-size: 1.3rem; font-weight: bold; }
+.fila .texto { flex: 1; }
+.fila .nombre { font-size: 1.15rem; font-weight: bold; display: block; }
+.fila .detalle-fila { font-size: .9rem; color: #6a5a60; }
+.etiqueta { display: inline-block; font-size: .75rem; padding: .05rem .5rem; border-radius: 999px; margin-left: .3rem; vertical-align: middle; font-family: Arial, sans-serif; }
+.etiqueta.Top { background: #fbeccd; color: #7a5410; }
+.etiqueta.Nuevo { background: #dff1e6; color: #17663a; }
+.etiqueta.Otono { background: #f5e1d3; color: #8a4316; }
 .agregar {
-  padding: .8rem; border: 0; border-radius: 10px;
+  flex: none; min-height: 48px; padding: .5rem 1rem; border: 0; border-radius: 10px;
   background: var(--acento); color: #fff; cursor: pointer; font-weight: bold;
 }
 .agregar.listo { background: var(--verde); }
+.vacio { text-align: center; padding: 2rem 1rem; color: #6a5a60; }
 
 .pedido {
-  position: fixed; left: 0; right: 0; bottom: 0;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
   background: #fff; border-top: 3px solid var(--acento);
-  box-shadow: 0 -4px 14px rgba(0,0,0,.1);
-  padding: 1rem; max-height: 60vh; overflow: auto;
+  box-shadow: 0 -4px 14px rgba(0,0,0,.12);
 }
-.pedido h2 { margin: 0 0 .5rem; font-size: 1.3rem; }
-.pedido ul { list-style: none; margin: 0; padding: 0; }
-.pedido li {
-  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
-  padding: .3rem 0; border-bottom: 1px solid var(--suave);
+.ver-pedido {
+  width: 100%; display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap;
+  padding: 1rem; border: 0; background: var(--acento); color: #fff; cursor: pointer; font-size: 1.1rem;
 }
-.cantidad { display: flex; align-items: center; gap: .4rem; }
+.detalle { padding: 1rem; max-height: 60vh; overflow: auto; }
+.detalle ul { list-style: none; margin: 0 0 .8rem; padding: 0; }
+.detalle li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .35rem 0; border-bottom: 1px solid var(--suave); }
+.cantidad { display: flex; align-items: center; gap: .4rem; flex: none; }
 .cantidad button {
-  width: 2.4rem; height: 2.4rem; border-radius: 50%;
-  border: 2px solid var(--acento); background: #fff; color: var(--acento);
-  font-size: 1.3rem; cursor: pointer;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid var(--acento); background: #fff; color: var(--acento); font-size: 1.3rem; cursor: pointer;
 }
-.total { font-size: 1.3rem; margin: .6rem 0; }
-.pedido label { display: block; margin-bottom: .2rem; }
-.pedido input { width: 100%; padding: .6rem; border: 2px solid #ccc; border-radius: 8px; margin-bottom: .7rem; }
+.detalle label { display: block; margin-bottom: .2rem; }
+.detalle input { width: 100%; padding: .6rem; border: 2px solid #ccc; border-radius: 8px; margin-bottom: .7rem; font-size: 1.05rem; }
 .boton-whatsapp {
   width: 100%; padding: 1rem; border: 0; border-radius: 12px;
   background: var(--verde); color: #fff; font-weight: bold; font-size: 1.2rem; cursor: pointer;
 }
 .aviso { background: #fff4d6; padding: .7rem; border-radius: 8px; margin: .7rem 0 0; }
 
-.pie { text-align: center; padding: 1.5rem; color: #7a6a70; font-size: .9rem; }
+.pie { text-align: center; padding: 1.5rem 1rem 7rem; color: #6a5a60; font-size: .85rem; max-width: 760px; margin: 0 auto; }
 
 @media (min-width: 900px) {
-  .pedido { left: auto; width: 380px; right: 1rem; bottom: 1rem; border: 3px solid var(--acento); border-radius: 16px; }
+  .pedido { left: auto; width: 400px; right: 1rem; bottom: 1rem; border: 3px solid var(--acento); border-radius: 16px; overflow: hidden; }
 }

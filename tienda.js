@@ -2,6 +2,8 @@
   const pesos = (n) => "$" + n.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const precioDe = (p) => (typeof p.precio === "number" ? p.precio : TIENDA.precio);
   const $ = (id) => document.getElementById(id);
+  const sinAcentos = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const el = (tag, props) => Object.assign(document.createElement(tag), props || {});
 
   // Datos de la tienda
   document.title = TIENDA.nombre;
@@ -11,67 +13,92 @@
   $("precio-general").textContent = pesos(TIENDA.precio);
   $("anio").textContent = new Date().getFullYear();
 
+  const ordenados = PRODUCTOS.slice().sort((a, b) =>
+    a.marca.localeCompare(b.marca, "es", { sensitivity: "base" }) || a.nombre.localeCompare(b.nombre, "es"));
+  ordenados.forEach((p) => (p._busca = sinAcentos(p.nombre + " " + p.marca + " " + p.para)));
+  const buscar = (id) => PRODUCTOS.find((p) => p.id === id);
+
   // Pedido guardado en el navegador
   let pedido = {};
   try { pedido = JSON.parse(localStorage.getItem("pedido") || "{}"); } catch (e) { pedido = {}; }
   const guardar = () => { try { localStorage.setItem("pedido", JSON.stringify(pedido)); } catch (e) {} };
-  const buscar = (id) => PRODUCTOS.find((p) => p.id === id);
 
   let filtro = "Todos";
+  let texto = "";
+
+  function etiquetas(p) {
+    return (p.etiquetas || []).map((t) => {
+      const s = el("span", { className: "etiqueta " + (t === "Sugerencia de otoño" ? "Otono" : t) });
+      s.textContent = t === "Top" ? "★ Más pedido" : t;
+      return s;
+    });
+  }
+
+  function pasaFiltro(p) {
+    if (filtro === "Top" || filtro === "Nuevo") return (p.etiquetas || []).includes(filtro);
+    return filtro === "Todos" || p.para === filtro;
+  }
 
   function pintarLista() {
     const lista = $("lista");
     lista.innerHTML = "";
-    PRODUCTOS.filter((p) => filtro === "Todos" || p.para === filtro).forEach((p) => {
-      const t = document.createElement("article");
-      t.className = "tarjeta";
-      const foto = p.foto
-        ? Object.assign(document.createElement("img"), { src: "img/" + p.foto, alt: p.nombre, className: "foto", loading: "lazy" })
-        : Object.assign(document.createElement("div"), { className: "foto", textContent: "🌸", ariaHidden: "true" });
-      const info = document.createElement("div");
-      info.className = "info";
-      info.innerHTML =
-        '<span class="para"></span><h2></h2><p class="desc"></p><span class="precio"></span>' +
-        '<button type="button" class="agregar"></button>';
-      info.querySelector(".para").textContent = p.para || "";
-      info.querySelector("h2").textContent = p.nombre;
-      info.querySelector(".desc").textContent = p.descripcion || "";
-      info.querySelector(".precio").textContent = pesos(precioDe(p));
-      const b = info.querySelector(".agregar");
-      const enPedido = pedido[p.id] > 0;
-      b.textContent = enPedido ? "✓ En tu pedido (" + pedido[p.id] + ")" : "Agregar al pedido";
-      b.classList.toggle("listo", enPedido);
+    const palabras = sinAcentos(texto).split(/\s+/).filter(Boolean);
+    const visibles = ordenados.filter((p) => pasaFiltro(p) && palabras.every((w) => p._busca.includes(w)));
+    $("conteo").textContent = visibles.length === 1 ? "1 perfume" : visibles.length + " perfumes";
+    if (!visibles.length) {
+      lista.append(el("p", { className: "vacio", textContent: "No encontramos ese perfume. Prueba con otra palabra o pregúntanos por WhatsApp." }));
+      return;
+    }
+    let marca = null;
+    const frag = document.createDocumentFragment();
+    visibles.forEach((p) => {
+      if (p.marca !== marca) {
+        marca = p.marca;
+        frag.append(el("h2", { className: "marca", textContent: marca }));
+      }
+      const fila = el("div", { className: "fila" });
+      const t = el("div", { className: "texto" });
+      const n = el("span", { className: "nombre", textContent: p.nombre });
+      n.append(...etiquetas(p));
+      t.append(n, el("span", { className: "detalle-fila", textContent: p.para + " · " + pesos(precioDe(p)) }));
+      const b = el("button", { type: "button", className: "agregar" });
+      const cant = pedido[p.id] || 0;
+      b.textContent = cant ? "✓ " + cant : "Agregar";
+      b.classList.toggle("listo", cant > 0);
+      b.setAttribute("aria-label", (cant ? "Agregar otro " : "Agregar ") + p.nombre + " al pedido");
       b.addEventListener("click", () => cambiar(p.id, 1));
-      t.append(foto, info);
-      lista.append(t);
+      fila.append(t, b);
+      frag.append(fila);
     });
+    lista.append(frag);
   }
 
+  function idsPedido() { return Object.keys(pedido).filter((id) => pedido[id] > 0 && buscar(id)); }
+
   function pintarPedido() {
-    const ids = Object.keys(pedido).filter((id) => pedido[id] > 0 && buscar(id));
+    const ids = idsPedido();
     $("pedido").hidden = ids.length === 0;
     const ul = $("pedido-lista");
     ul.innerHTML = "";
-    let total = 0;
+    let total = 0, piezas = 0;
     ids.forEach((id) => {
       const p = buscar(id);
       total += precioDe(p) * pedido[id];
-      const li = document.createElement("li");
-      const nombre = document.createElement("span");
-      nombre.textContent = p.nombre;
-      const c = document.createElement("span");
-      c.className = "cantidad";
-      const menos = Object.assign(document.createElement("button"), { type: "button", textContent: "−" });
+      piezas += pedido[id];
+      const li = el("li");
+      const nombre = el("span", { textContent: p.nombre + " (" + p.para + ")" });
+      const c = el("span", { className: "cantidad" });
+      const menos = el("button", { type: "button", textContent: "−" });
       menos.setAttribute("aria-label", "Quitar uno de " + p.nombre);
       menos.addEventListener("click", () => cambiar(id, -1));
-      const n = Object.assign(document.createElement("strong"), { textContent: pedido[id] });
-      const mas = Object.assign(document.createElement("button"), { type: "button", textContent: "+" });
+      const mas = el("button", { type: "button", textContent: "+" });
       mas.setAttribute("aria-label", "Agregar uno de " + p.nombre);
       mas.addEventListener("click", () => cambiar(id, 1));
-      c.append(menos, n, mas);
+      c.append(menos, el("strong", { textContent: pedido[id] }), mas);
       li.append(nombre, c);
       ul.append(li);
     });
+    $("piezas").textContent = piezas === 1 ? "1 perfume" : piezas + " perfumes";
     $("total").textContent = pesos(total);
   }
 
@@ -84,22 +111,23 @@
   }
 
   function mensaje() {
-    const ids = Object.keys(pedido).filter((id) => pedido[id] > 0 && buscar(id));
     let total = 0;
-    const lineas = ids.map((id) => {
+    const lineas = idsPedido().map((id) => {
       const p = buscar(id);
       const sub = precioDe(p) * pedido[id];
       total += sub;
-      return "• " + pedido[id] + " × " + p.nombre + " — " + pesos(sub);
+      return "• " + pedido[id] + " × " + p.nombre + " (" + p.marca + ", " + p.para + ") — " + pesos(sub);
     });
     const nombre = $("nombre-cliente").value.trim();
-    return (
-      "Hola " + TIENDA.nombre + ", quiero hacer este pedido:\n\n" +
-      lineas.join("\n") +
-      "\n\nTotal: " + pesos(total) + " MXN" +
-      (nombre ? "\n\nNombre: " + nombre : "")
-    );
+    return "Hola " + TIENDA.nombre + ", quiero hacer este pedido:\n\n" + lineas.join("\n") +
+      "\n\nTotal: " + pesos(total) + " MXN" + (nombre ? "\n\nNombre: " + nombre : "");
   }
+
+  $("ver-pedido").addEventListener("click", () => {
+    const d = $("detalle");
+    d.hidden = !d.hidden;
+    $("ver-pedido").setAttribute("aria-expanded", String(!d.hidden));
+  });
 
   $("enviar").addEventListener("click", () => {
     const aviso = $("aviso");
@@ -110,8 +138,12 @@
       return;
     }
     aviso.hidden = true;
-    window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje()), "_blank", "noopener");
+    const url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje());
+    const a = el("a", { href: url, target: "_blank", rel: "noopener" });
+    document.body.append(a); a.click(); a.remove();
   });
+
+  $("buscar").addEventListener("input", (e) => { texto = e.target.value; pintarLista(); });
 
   document.querySelectorAll(".filtro").forEach((b) =>
     b.addEventListener("click", () => {

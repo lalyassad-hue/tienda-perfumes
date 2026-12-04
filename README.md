@@ -1,4 +1,4 @@
-# Fragancias con Tendencia — tienda de perfumes
+# Fragancias con Tendencia A — tienda de perfumes
 
 Página sencilla para vender perfumes. El cliente elige sus perfumes y envía el pedido por WhatsApp.
 
