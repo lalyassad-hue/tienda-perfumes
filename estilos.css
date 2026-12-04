@@ -21,6 +21,44 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--oro); outli
 
 .encabezado { text-align: center; padding: 1.8rem 1rem 1.3rem; background: linear-gradient(160deg, #f7e4e6, #efd3d8); color: var(--tinta); border-bottom: 1px solid #e6c4ca; }
 .encabezado h1 { letter-spacing: .03em; }
+.encabezado { display: flex; flex-direction: column; align-items: center; gap: .5rem; overflow: hidden; }
+.portada-dibujo { width: min(330px, 86vw); height: auto; order: -1; margin-bottom: -.4rem; }
+@media (min-width: 760px) {
+  .encabezado { flex-direction: row; justify-content: center; gap: 2.5rem; padding: 2.2rem 2rem; text-align: left; }
+  .portada-dibujo { order: 1; width: 340px; margin: 0; }
+}
+.petalo { animation: flota 6s ease-in-out infinite; transform-box: fill-box; }
+.petalo.p2 { animation-delay: -2s; } .petalo.p3 { animation-delay: -4s; }
+.brillo { animation: brilla 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.brillo.b2 { animation-delay: -1.5s; }
+@keyframes flota { 50% { transform: translateY(-8px) rotate(6deg); } }
+@keyframes brilla { 50% { opacity: .2; transform: scale(.6); } }
+.aromas { max-width: 900px; margin: 1.2rem auto 0; padding: 0 1rem; }
+.aromas h2 { margin: 0 0 .6rem; font-size: 1.25rem; }
+.aromas-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .6rem; }
+.aroma {
+  display: flex; align-items: center; gap: .6rem; min-height: 64px; padding: .5rem .8rem;
+  background: #fff; border: 2px solid transparent; border-radius: 14px; cursor: pointer; text-align: left;
+  box-shadow: 0 1px 5px rgba(0,0,0,.06); transition: transform .15s, border-color .15s;
+}
+.aroma:hover { transform: translateY(-2px); }
+.aroma.activo { border-color: var(--tinta); }
+.aroma svg { width: 30px; height: 42px; flex: none; }
+.aroma span { display: flex; flex-direction: column; line-height: 1.2; }
+.aroma small { font-size: .78rem; color: #6a5a60; }
+.regalo {
+  max-width: 900px; margin: 1.2rem auto 0; padding: 1.1rem 1.2rem; border-radius: 16px;
+  background: var(--tinta); color: #fff; display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  background-image: radial-gradient(circle at 90% 20%, rgba(243,218,221,.25) 0 60px, transparent 61px), radial-gradient(circle at 75% 110%, rgba(201,173,134,.3) 0 70px, transparent 71px);
+}
+.regalo h2 { margin: 0 0 .2rem; font-size: 1.25rem; color: var(--rosa); }
+.regalo p { margin: 0; font-size: 1rem; }
+.boton-claro { flex: none; display: inline-block; padding: .7rem 1.1rem; min-height: 44px; border-radius: 10px; background: var(--rosa); color: var(--tinta); font-weight: bold; text-decoration: none; }
+@media (max-width: 940px) { .aromas, .regalo { margin-left: 1rem; margin-right: 1rem; } .aromas { padding: 0; } }
+.fila .frasco { width: 30px; height: 42px; flex: none; }
+.fila { animation: aparece .35s ease both; }
+@keyframes aparece { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .fila, .petalo, .brillo { animation: none; } .aroma { transition: none; } }
 .encabezado h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.1; }
 .encabezado p { margin: .4rem 0 0; }
 #lema { font-style: italic; font-size: clamp(1.3rem, 4.5vw, 1.7rem); color: #5c4a52; margin-top: .2rem; }

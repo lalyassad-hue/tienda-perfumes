@@ -66,12 +66,56 @@
   }
 
   function pasaFiltro(p) {
+    if (aroma && !sinAcentos(p.familia || "").includes(sinAcentos(aroma))) return false;
     if (filtro === "Top" || filtro === "Nuevo") return (p.etiquetas || []).includes(filtro);
     return filtro === "Todos" || p.para === filtro;
   }
 
+  // Color del frasco según la familia del aroma
+  const AROMAS = [
+    { clave: "floral", nombre: "Floral", sub: "rosas, jazmín", color: "#eaa7b8" },
+    { clave: "gourmand", nombre: "Dulce", sub: "vainilla, caramelo", color: "#d4a07a" },
+    { clave: "frutal", nombre: "Frutal", sub: "frutos rojos, pera", color: "#ef9a9a" },
+    { clave: "ámbar", nombre: "Ámbar y especias", sub: "cálido, intenso", color: "#d8aa5e" },
+    { clave: "amaderado", nombre: "Amaderado", sub: "maderas, cedro", color: "#a7896b" },
+    { clave: "acuático", nombre: "Fresco y marino", sub: "limpio, ligero", color: "#8fc1dc" },
+    { clave: "cítrico", nombre: "Cítrico", sub: "limón, bergamota", color: "#e7cf62" },
+    { clave: "aromático", nombre: "Aromático", sub: "lavanda, hierbas", color: "#9cc39a" },
+  ];
+  const colorDe = (p) => {
+    const f = sinAcentos(p.familia || "");
+    const a = AROMAS.find((x) => f.includes(sinAcentos(x.clave)));
+    return a ? a.color : (f.includes("chipre") ? "#b9b38a" : f.includes("cuero") ? "#8d6b58" : f.includes("almizcl") ? "#cdbbe0" : "#e3cfd6");
+  };
+  const NS = "http://www.w3.org/2000/svg";
+  function frasco(color, clase) {
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", "0 0 40 56"); s.setAttribute("class", clase); s.setAttribute("aria-hidden", "true");
+    s.style.color = color;
+    const u = document.createElementNS(NS, "use");
+    u.setAttribute("href", "#frasco");
+    s.append(u);
+    return s;
+  }
+  let aroma = null;
+  const aromasBox = $("aromas");
+  AROMAS.forEach((a) => {
+    const b = el("button", { type: "button", className: "aroma" });
+    const t = el("span");
+    t.append(el("strong", { textContent: a.nombre }), el("small", { textContent: a.sub }));
+    b.append(frasco(a.color, ""), t);
+    b.addEventListener("click", () => {
+      aroma = aroma === a.clave ? null : a.clave;
+      aromasBox.querySelectorAll(".aroma").forEach((x) => x.classList.toggle("activo", x === b && aroma !== null));
+      pintarLista();
+      $("lista").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+    aromasBox.append(b);
+  });
+
   function fila(p, conMarca) {
     const f = el("div", { className: "fila" });
+    f.append(frasco(colorDe(p), "frasco"));
     const t = el("div", { className: "texto" });
     const n = el("span", { className: "nombre", textContent: p.nombre });
     n.append(...etiquetas(p));
@@ -103,7 +147,7 @@
       return;
     }
     const frag = document.createDocumentFragment();
-    if (filtro === "Todos" && !palabras.length) {
+    if (filtro === "Todos" && !palabras.length && !aroma) {
       const tops = visibles.filter((p) => (p.etiquetas || []).includes("Top"));
       if (tops.length) {
         frag.append(el("h2", { className: "seccion", textContent: "★ Los más vendidos" }));

@@ -8,11 +8,61 @@
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/>
+      </linearGradient>
+      <symbol id="frasco" viewBox="0 0 40 56">
+        <rect x="15" y="2" width="10" height="9" rx="2" fill="#1f1b1d"/>
+        <rect x="17.5" y="10" width="5" height="5" fill="#c9ad86"/>
+        <rect x="5" y="15" width="30" height="38" rx="8" fill="currentColor"/>
+        <rect x="5" y="15" width="30" height="38" rx="8" fill="url(#vidrio)"/>
+        <rect x="10" y="20" width="4" height="22" rx="2" fill="#fff" opacity=".55"/>
+      </symbol>
+    </defs>
+  </svg>
   <header class="encabezado">
-    <h1 id="nombre-tienda">Fragancias con Tendencia A</h1>
-    <p id="lema"></p>
-    <p class="precio-unico">Todas a <strong id="precio-general"></strong> · <span id="tamano"></span></p>
-    <p id="promos" class="promos"></p>
+    <div class="portada-texto">
+      <h1 id="nombre-tienda">Fragancias con Tendencia A</h1>
+      <p id="lema"></p>
+      <p class="precio-unico">Todas a <strong id="precio-general"></strong> · <span id="tamano"></span></p>
+      <p id="promos" class="promos"></p>
+    </div>
+    <svg class="portada-dibujo" viewBox="0 0 320 240" role="img" aria-label="Frascos de perfume">
+      <defs>
+        <radialGradient id="halo" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="liq1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c9d2"/><stop offset="1" stop-color="#e59aab"/></linearGradient>
+        <linearGradient id="liq2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dcf2"/><stop offset="1" stop-color="#bfa6d6"/></linearGradient>
+        <linearGradient id="liq3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5e6cc"/><stop offset="1" stop-color="#d9b47e"/></linearGradient>
+      </defs>
+      <ellipse cx="160" cy="130" rx="150" ry="110" fill="url(#halo)"/>
+      <ellipse cx="160" cy="214" rx="130" ry="10" fill="#1f1b1d" opacity=".08"/>
+      <g class="petalo"><path d="M38 60c10-14 30-10 30 4s-20 20-30 10" fill="#f2b8c4" opacity=".8"/></g>
+      <g class="petalo p2"><path d="M270 40c12-8 28 0 24 14s-22 14-28 4" fill="#d9c3e8" opacity=".8"/></g>
+      <g class="petalo p3"><path d="M282 150c10-4 20 6 14 14s-18 4-18-4" fill="#f2b8c4" opacity=".7"/></g>
+      <!-- frasco izquierdo -->
+      <g transform="translate(58 92)">
+        <rect x="22" y="0" width="22" height="16" rx="3" fill="#1f1b1d"/><rect x="28" y="16" width="10" height="8" fill="#c9ad86"/>
+        <rect x="0" y="24" width="66" height="94" rx="16" fill="url(#liq2)"/><rect x="0" y="24" width="66" height="94" rx="16" fill="url(#vidrio)"/>
+        <rect x="10" y="34" width="7" height="60" rx="3.5" fill="#fff" opacity=".6"/>
+      </g>
+      <!-- frasco central -->
+      <g transform="translate(122 40)">
+        <rect x="26" y="0" width="28" height="22" rx="4" fill="#1f1b1d"/><rect x="34" y="22" width="12" height="10" fill="#c9ad86"/>
+        <rect x="0" y="32" width="80" height="140" rx="20" fill="url(#liq1)"/><rect x="0" y="32" width="80" height="140" rx="20" fill="url(#vidrio)"/>
+        <rect x="12" y="46" width="9" height="96" rx="4.5" fill="#fff" opacity=".6"/>
+        <rect x="18" y="96" width="44" height="30" rx="4" fill="#fff" opacity=".85"/>
+        <text x="40" y="116" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#1f1b1d">T·A</text>
+      </g>
+      <!-- frasco derecho -->
+      <g transform="translate(212 108)">
+        <rect x="16" y="0" width="18" height="14" rx="3" fill="#1f1b1d"/><rect x="21" y="14" width="8" height="6" fill="#c9ad86"/>
+        <rect x="0" y="20" width="50" height="82" rx="12" fill="url(#liq3)"/><rect x="0" y="20" width="50" height="82" rx="12" fill="url(#vidrio)"/>
+        <rect x="8" y="28" width="6" height="52" rx="3" fill="#fff" opacity=".6"/>
+      </g>
+      <g fill="#c9ad86"><path class="brillo" d="M112 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path class="brillo b2" d="M240 86l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+    </svg>
   </header>
 
   <section class="buscador" aria-label="Buscar perfume">
@@ -27,6 +77,19 @@
       <button type="button" class="filtro" data-para="Nuevo">Nuevos</button>
     </div>
     <p id="conteo" class="conteo" aria-live="polite"></p>
+  </section>
+
+  <section class="aromas" aria-labelledby="titulo-aromas">
+    <h2 id="titulo-aromas">¿Qué aroma te gusta?</h2>
+    <div id="aromas" class="aromas-lista"></div>
+  </section>
+
+  <section class="regalo">
+    <div>
+      <h2>Regala un aroma esta Navidad</h2>
+      <p>Lleva 2 por $650 o 3 por $950 y combina como quieras. ¿No sabes cuál? Regala el kit de muestras.</p>
+    </div>
+    <a class="boton-claro" href="#kit">Ver kit de muestras</a>
   </section>
 
   <section class="como-comprar" aria-labelledby="titulo-avisos">
