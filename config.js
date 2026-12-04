@@ -3,7 +3,7 @@
 
 const TIENDA = {
   nombre: "Fragancias con Tendencia A",
-  lema: "Fragancias inspiradas en los perfumes que te encantan",
+  lema: "…oler a mujer elegante",
 
   // Número de WhatsApp para pedidos: 52 + 10 dígitos, sin espacios ni signos.
   // Ejemplo: "528311234567". Mientras esté vacío, el botón avisa que pronto se podrá pedir.
