@@ -60,7 +60,7 @@
   function etiquetas(p) {
     return (p.etiquetas || []).map((t) => {
       const s = el("span", { className: "etiqueta " + (t === "Sugerencia de otoño" ? "Otono" : t) });
-      s.textContent = t === "Top" ? "★ Más pedido" : t;
+      s.textContent = t === "Top" ? "★ Más vendido" : t;
       return s;
     });
   }
@@ -68,6 +68,28 @@
   function pasaFiltro(p) {
     if (filtro === "Top" || filtro === "Nuevo") return (p.etiquetas || []).includes(filtro);
     return filtro === "Todos" || p.para === filtro;
+  }
+
+  function fila(p, conMarca) {
+    const f = el("div", { className: "fila" });
+    const t = el("div", { className: "texto" });
+    const n = el("span", { className: "nombre", textContent: p.nombre });
+    n.append(...etiquetas(p));
+    t.append(n);
+    if (p.notas) {
+      const nt = el("span", { className: "notas" });
+      nt.append(el("strong", { textContent: p.familia ? p.familia + ". " : "" }), document.createTextNode("Notas: " + p.notas + "."));
+      t.append(nt);
+    }
+    t.append(el("span", { className: "detalle-fila", textContent: (conMarca ? p.marca + " · " : "") + p.para + " · " + (TIENDA.tamano ? TIENDA.tamano + " · " : "") + pesos(precioDe(p)) }));
+    const b = el("button", { type: "button", className: "agregar" });
+    const cant = pedido[p.id] || 0;
+    b.textContent = cant ? "✓ " + cant : "Agregar";
+    b.classList.toggle("listo", cant > 0);
+    b.setAttribute("aria-label", (cant ? "Agregar otro " : "Agregar ") + p.nombre + " al pedido");
+    b.addEventListener("click", () => cambiar(p.id, 1));
+    f.append(t, b);
+    return f;
   }
 
   function pintarLista() {
@@ -80,31 +102,22 @@
       lista.append(el("p", { className: "vacio", textContent: "No encontramos ese perfume. Prueba con otra palabra o pregúntanos por WhatsApp." }));
       return;
     }
-    let marca = null;
     const frag = document.createDocumentFragment();
+    if (filtro === "Todos" && !palabras.length) {
+      const tops = visibles.filter((p) => (p.etiquetas || []).includes("Top"));
+      if (tops.length) {
+        frag.append(el("h2", { className: "seccion", textContent: "★ Los más vendidos" }));
+        tops.forEach((p) => frag.append(fila(p, true)));
+        frag.append(el("h2", { className: "seccion", textContent: "Todo el catálogo" }));
+      }
+    }
+    let marca = null;
     visibles.forEach((p) => {
       if (p.marca !== marca) {
         marca = p.marca;
-        frag.append(el("h2", { className: "marca", textContent: marca }));
+        frag.append(el("h3", { className: "marca", textContent: marca }));
       }
-      const fila = el("div", { className: "fila" });
-      const t = el("div", { className: "texto" });
-      const n = el("span", { className: "nombre", textContent: p.nombre });
-      n.append(...etiquetas(p));
-      if (p.notas) {
-        const nt = el("span", { className: "notas" });
-        nt.append(el("strong", { textContent: (p.familia ? p.familia + ". " : "") }), document.createTextNode("Notas: " + p.notas + "."));
-        t.append(n, nt);
-      } else t.append(n);
-      t.append(el("span", { className: "detalle-fila", textContent: p.para + " · " + (TIENDA.tamano ? TIENDA.tamano + " · " : "") + pesos(precioDe(p)) }));
-      const b = el("button", { type: "button", className: "agregar" });
-      const cant = pedido[p.id] || 0;
-      b.textContent = cant ? "✓ " + cant : "Agregar";
-      b.classList.toggle("listo", cant > 0);
-      b.setAttribute("aria-label", (cant ? "Agregar otro " : "Agregar ") + p.nombre + " al pedido");
-      b.addEventListener("click", () => cambiar(p.id, 1));
-      fila.append(t, b);
-      frag.append(fila);
+      frag.append(fila(p, false));
     });
     lista.append(frag);
   }
