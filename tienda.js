@@ -11,6 +11,18 @@
   $("nombre-pie").textContent = TIENDA.nombre;
   $("lema").textContent = TIENDA.lema;
   $("precio-general").textContent = pesos(TIENDA.precio);
+  $("tamano").textContent = TIENDA.tamano || "";
+  const paquetes = (TIENDA.paquetes || []).slice().sort((a, b) => b.piezas - a.piezas);
+  $("promos").textContent = paquetes.slice().reverse().map((p) => p.piezas + " por " + pesos(p.precio).replace(".00", "")).join(" · ");
+  const KIT = TIENDA.kit && TIENDA.kit.mostrar ? { id: "kit", nombre: TIENDA.kit.nombre, precio: TIENDA.kit.precio, para: "", marca: "", esKit: true } : null;
+  if (KIT) {
+    $("kit").hidden = false;
+    $("kit-nombre").textContent = KIT.nombre;
+    $("kit-desc").textContent = TIENDA.kit.descripcion || "";
+    $("kit-descuento").textContent = TIENDA.kit.descuento || "";
+    $("kit-precio").textContent = pesos(KIT.precio);
+    $("kit-agregar").addEventListener("click", () => cambiar("kit", 1));
+  }
   $("anio").textContent = new Date().getFullYear();
 
   ["avisos", "avisos-pedido"].forEach((id) =>
@@ -20,7 +32,22 @@
   const ordenados = PRODUCTOS.slice().sort((a, b) =>
     a.marca.localeCompare(b.marca, "es", { sensitivity: "base" }) || a.nombre.localeCompare(b.nombre, "es"));
   ordenados.forEach((p) => (p._busca = sinAcentos(p.nombre + " " + p.marca + " " + p.para)));
-  const buscar = (id) => PRODUCTOS.find((p) => p.id === id);
+  const buscar = (id) => (id === "kit" ? KIT : PRODUCTOS.find((p) => p.id === id));
+
+  // Total con paquetes: los perfumes (no el kit) se agrupan en el paquete más grande posible.
+  function calcular(ids) {
+    let perfumes = 0, normal = 0, otros = 0;
+    ids.forEach((id) => {
+      const p = buscar(id);
+      if (p.esKit) otros += p.precio * pedido[id];
+      else { perfumes += pedido[id]; normal += precioDe(p) * pedido[id]; }
+    });
+    let resta = perfumes, conPaquete = 0;
+    paquetes.forEach((pq) => { const n = Math.floor(resta / pq.piezas); conPaquete += n * pq.precio; resta -= n * pq.piezas; });
+    conPaquete += resta * TIENDA.precio;
+    const perf = Math.min(normal, conPaquete);
+    return { total: perf + otros, ahorro: normal - perf, perfumes };
+  }
 
   // Pedido guardado en el navegador
   let pedido = {};
@@ -64,7 +91,7 @@
       const t = el("div", { className: "texto" });
       const n = el("span", { className: "nombre", textContent: p.nombre });
       n.append(...etiquetas(p));
-      t.append(n, el("span", { className: "detalle-fila", textContent: p.para + " · " + pesos(precioDe(p)) }));
+      t.append(n, el("span", { className: "detalle-fila", textContent: p.para + " · " + (TIENDA.tamano ? TIENDA.tamano + " · " : "") + pesos(precioDe(p)) }));
       const b = el("button", { type: "button", className: "agregar" });
       const cant = pedido[p.id] || 0;
       b.textContent = cant ? "✓ " + cant : "Agregar";
@@ -84,13 +111,12 @@
     $("pedido").hidden = ids.length === 0;
     const ul = $("pedido-lista");
     ul.innerHTML = "";
-    let total = 0, piezas = 0;
+    let piezas = 0;
     ids.forEach((id) => {
       const p = buscar(id);
-      total += precioDe(p) * pedido[id];
       piezas += pedido[id];
       const li = el("li");
-      const nombre = el("span", { textContent: p.nombre + " (" + p.para + ")" });
+      const nombre = el("span", { textContent: p.esKit ? p.nombre : p.nombre + " (" + p.para + ")" });
       const c = el("span", { className: "cantidad" });
       const menos = el("button", { type: "button", textContent: "−" });
       menos.setAttribute("aria-label", "Quitar uno de " + p.nombre);
@@ -102,8 +128,16 @@
       li.append(nombre, c);
       ul.append(li);
     });
-    $("piezas").textContent = piezas === 1 ? "1 perfume" : piezas + " perfumes";
-    $("total").textContent = pesos(total);
+    const r = calcular(ids);
+    $("piezas").textContent = piezas === 1 ? "1 artículo" : piezas + " artículos";
+    $("total").textContent = pesos(r.total);
+    $("ahorro").hidden = r.ahorro <= 0;
+    $("ahorro").textContent = "Con el precio por paquete ahorras " + pesos(r.ahorro);
+    $("kit-elegir").hidden = !pedido.kit;
+    if (KIT) {
+      $("kit-agregar").textContent = pedido.kit ? "✓ " + pedido.kit + " en tu pedido" : "Agregar kit";
+      $("kit-agregar").classList.toggle("listo", !!pedido.kit);
+    }
   }
 
   function cambiar(id, delta) {
@@ -115,16 +149,21 @@
   }
 
   function mensaje() {
-    let total = 0;
-    const lineas = idsPedido().map((id) => {
+    const ids = idsPedido();
+    const r = calcular(ids);
+    const lineas = ids.map((id) => {
       const p = buscar(id);
-      const sub = precioDe(p) * pedido[id];
-      total += sub;
-      return "• " + pedido[id] + " × " + p.nombre + " (" + p.marca + ", " + p.para + ") — " + pesos(sub);
+      return p.esKit
+        ? "• " + pedido[id] + " × " + p.nombre + " — " + pesos(p.precio * pedido[id])
+        : "• " + pedido[id] + " × " + p.nombre + " (" + p.marca + ", " + p.para + (TIENDA.tamano ? ", " + TIENDA.tamano : "") + ")";
     });
     const nombre = $("nombre-cliente").value.trim();
+    const kit = pedido.kit ? $("kit-fragancias").value.trim() : "";
     return "Hola " + TIENDA.nombre + ", quiero hacer este pedido:\n\n" + lineas.join("\n") +
-      "\n\nTotal: " + pesos(total) + " MXN (envío gratis en el área metropolitana de Ciudad Victoria; fuera de ella, el envío es aparte)" + (nombre ? "\n\nNombre: " + nombre : "");
+      (kit ? "\n\nFragancias para mi kit de muestras: " + kit : "") +
+      (r.ahorro > 0 ? "\n\nPrecio por paquete: ahorro " + pesos(r.ahorro) : "") +
+      "\n\nTotal: " + pesos(r.total) + " MXN (envío gratis en el área metropolitana de Ciudad Victoria; fuera de ella, el envío es aparte)" +
+      (nombre ? "\n\nNombre: " + nombre : "");
   }
 
   $("ver-pedido").addEventListener("click", () => {

@@ -43,6 +43,21 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--oro); outli
 .filtro.activo { background: var(--acento); color: #fff; }
 .conteo { margin: .2rem auto; font-size: .95rem; color: #6a5a60; }
 
+.promos { font-size: 1.15rem; font-weight: bold; color: #fbeccd; }
+.promos:empty { display: none; }
+.kit {
+  max-width: 900px; margin: 1rem auto 0; padding: 1rem 1.1rem;
+  background: var(--suave); border-radius: 14px;
+  display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap;
+}
+.kit h2 { margin: 0; font-size: 1.2rem; color: var(--acento); }
+.kit p { margin: .2rem 0 0; }
+.kit-descuento { font-size: .95rem; color: #5a4a50; }
+.kit-comprar { display: flex; align-items: center; gap: .8rem; flex: none; }
+.kit-comprar strong { font-size: 1.3rem; }
+.ahorro { color: var(--verde); font-weight: bold; margin: 0 0 .6rem; }
+.detalle textarea { width: 100%; padding: .6rem; border: 2px solid #ccc; border-radius: 8px; margin-bottom: .7rem; font: inherit; font-size: 1.05rem; }
+@media (max-width: 940px) { .kit { margin-left: 1rem; margin-right: 1rem; } }
 .como-comprar {
   max-width: 900px; margin: 1rem auto 0; padding: .9rem 1.1rem;
   background: #fff; border: 2px solid var(--oro); border-radius: 14px;

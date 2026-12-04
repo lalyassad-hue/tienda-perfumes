@@ -11,7 +11,8 @@
   <header class="encabezado">
     <h1 id="nombre-tienda">Fragancias con Tendencia A</h1>
     <p id="lema"></p>
-    <p class="precio-unico">Todas a <strong id="precio-general"></strong></p>
+    <p class="precio-unico">Todas a <strong id="precio-general"></strong> · <span id="tamano"></span></p>
+    <p id="promos" class="promos"></p>
   </header>
 
   <section class="buscador" aria-label="Buscar perfume">
@@ -33,6 +34,18 @@
     <ul id="avisos"></ul>
   </section>
 
+  <section id="kit" class="kit" hidden>
+    <div>
+      <h2 id="kit-nombre"></h2>
+      <p id="kit-desc"></p>
+      <p id="kit-descuento" class="kit-descuento"></p>
+    </div>
+    <div class="kit-comprar">
+      <strong id="kit-precio"></strong>
+      <button type="button" id="kit-agregar" class="agregar">Agregar kit</button>
+    </div>
+  </section>
+
   <main id="lista" class="lista"></main>
 
   <aside id="pedido" class="pedido" hidden>
@@ -42,6 +55,11 @@
     </button>
     <div id="detalle" class="detalle" hidden>
       <ul id="pedido-lista"></ul>
+      <p id="ahorro" class="ahorro" hidden></p>
+      <div id="kit-elegir" hidden>
+        <label for="kit-fragancias">¿Qué 3 fragancias quieres en tu kit de muestras?</label>
+        <textarea id="kit-fragancias" rows="2" placeholder="Ejemplo: Good Girl, Sauvage, Libre"></textarea>
+      </div>
       <ul id="avisos-pedido" class="avisos-pedido"></ul>
       <label for="nombre-cliente">Tu nombre</label>
       <input id="nombre-cliente" type="text" autocomplete="name">
