@@ -14,7 +14,7 @@
   // Pedido guardado en el navegador
   let pedido = {};
   try { pedido = JSON.parse(localStorage.getItem("pedido") || "{}"); } catch (e) { pedido = {}; }
-  const guardar = () => localStorage.setItem("pedido", JSON.stringify(pedido));
+  const guardar = () => { try { localStorage.setItem("pedido", JSON.stringify(pedido)); } catch (e) {} };
   const buscar = (id) => PRODUCTOS.find((p) => p.id === id);
 
   let filtro = "Todos";
