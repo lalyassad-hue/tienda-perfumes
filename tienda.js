@@ -124,7 +124,7 @@
     });
     const nombre = $("nombre-cliente").value.trim();
     return "Hola " + TIENDA.nombre + ", quiero hacer este pedido:\n\n" + lineas.join("\n") +
-      "\n\nTotal: " + pesos(total) + " MXN (envío gratis en el área metropolitana; fuera de ella, el envío es aparte)" + (nombre ? "\n\nNombre: " + nombre : "");
+      "\n\nTotal: " + pesos(total) + " MXN (envío gratis en el área metropolitana de Ciudad Victoria; fuera de ella, el envío es aparte)" + (nombre ? "\n\nNombre: " + nombre : "");
   }
 
   $("ver-pedido").addEventListener("click", () => {
