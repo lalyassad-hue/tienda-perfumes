@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fragancias con Tendencia</title>
+  <meta name="description" content="Perfumes de larga duración a un solo precio. Pide por WhatsApp.">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <h1 id="nombre-tienda">Fragancias con Tendencia</h1>
+    <p id="lema"></p>
+    <p class="precio-unico">Todos a <strong id="precio-general"></strong></p>
+  </header>
+
+  <nav class="filtros" aria-label="Filtrar perfumes">
+    <button type="button" class="filtro activo" data-para="Todos">Todos</button>
+    <button type="button" class="filtro" data-para="Dama">Dama</button>
+    <button type="button" class="filtro" data-para="Caballero">Caballero</button>
+    <button type="button" class="filtro" data-para="Unisex">Unisex</button>
+  </nav>
+
+  <main>
+    <section id="lista" class="lista" aria-live="polite"></section>
+  </main>
+
+  <aside id="pedido" class="pedido" hidden>
+    <h2>Tu pedido</h2>
+    <ul id="pedido-lista"></ul>
+    <p class="total">Total: <strong id="total"></strong></p>
+    <label for="nombre-cliente">Tu nombre</label>
+    <input id="nombre-cliente" type="text" autocomplete="name">
+    <button type="button" id="enviar" class="boton-whatsapp">Enviar pedido por WhatsApp</button>
+    <p id="aviso" class="aviso" hidden></p>
+  </aside>
+
+  <footer class="pie">
+    <p>&copy; <span id="anio"></span> <span id="nombre-pie"></span></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="productos.js"></script>
+  <script src="tienda.js"></script>
+</body>
+</html>
